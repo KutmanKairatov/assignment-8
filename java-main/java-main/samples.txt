@@ -95,13 +95,13 @@ Input:
 1 1 2023
 29 2 2024
 Output:
+Enter first date (day month year):
+Enter second date (day month year):
 January 1, 2023
 February 29, 2024
-Invalid date: 29.2.2023
-August 15, 2021
-Error: cannot update to 31.4.2021
-Sunday
-424
+Day of week: Sunday
+Difference in days: 424
+Error: invalid date
 Sorted dates:
 August 15, 2021
 January 1, 2023

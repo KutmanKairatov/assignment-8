@@ -25,14 +25,18 @@ public class Task5 {
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        BankAccount account = new BankAccount("123456", sc.nextInt());
+        BankAccount account = new BankAccount("123456", Integer.parseInt(sc.nextLine().trim()));
 
-        while (sc.hasNext()) {
-            String operation = sc.next();
-            int amount = sc.nextInt();
-            if (operation.equals("deposit")) {
+        while (sc.hasNextLine()) {
+            String line = sc.nextLine().trim();
+            if (line.isEmpty()) {
+                break;
+            }
+            String[] parts = line.split(" ");
+            int amount = Integer.parseInt(parts[1]);
+            if (parts[0].equals("deposit")) {
                 account.deposit(amount);
-            } else if (operation.equals("withdraw")) {
+            } else if (parts[0].equals("withdraw")) {
                 account.withdraw(amount);
             }
         }

@@ -1,4 +1,6 @@
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Scanner;
 
 public class Task11 {
     static class Date implements Comparable<Date> {
@@ -6,60 +8,47 @@ public class Task11 {
         int month;
         int year;
 
-        static final String[] MONTHS = {"January", "February", "March", "April", "May", "June",
-                "July", "August", "September", "October", "November", "December"};
-        static final String[] DAYS = {"Monday", "Tuesday", "Wednesday", "Thursday",
-                "Friday", "Saturday", "Sunday"};
-
-        Date() {
-            this(1, 1, 2000);
-        }
-
         Date(int day, int month, int year) {
-            if (!check(day, month, year)) {
-                throw new IllegalArgumentException("Invalid date: " + day + "." + month + "." + year);
-            }
             this.day = day;
             this.month = month;
             this.year = year;
         }
 
-        static boolean isLeap(int year) {
-            return (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;
+        boolean isLeapYear(int y) {
+            return (y % 4 == 0 && y % 100 != 0) || y % 400 == 0;
         }
 
-        static int daysInMonth(int month, int year) {
-            if (month == 2) {
-                return isLeap(year) ? 29 : 28;
+        int daysInMonth(int m, int y) {
+            if (m == 2 && isLeapYear(y)) {
+                return 29;
             }
-            if (month == 4 || month == 6 || month == 9 || month == 11) {
-                return 30;
-            }
-            return 31;
-        }
-
-        static boolean check(int d, int m, int y) {
-            return y >= 1 && y <= 9999 && m >= 1 && m <= 12 && d >= 1 && d <= daysInMonth(m, y);
+            int[] days = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+            return days[m - 1];
         }
 
         boolean isValidDate() {
-            return check(day, month, year);
+            return year > 0 && month >= 1 && month <= 12 && day >= 1 && day <= daysInMonth(month, year);
         }
 
         void updateDate(int d, int m, int y) {
-            if (check(d, m, y)) {
+            Date newDate = new Date(d, m, y);
+            if (newDate.isValidDate()) {
                 day = d;
                 month = m;
                 year = y;
             } else {
-                System.out.println("Error: cannot update to " + d + "." + m + "." + y);
+                System.out.println("Error: invalid date");
             }
         }
 
-        int totalDays() {
+        int countDays() {
             int total = day;
             for (int y = 1; y < year; y++) {
-                total += isLeap(y) ? 366 : 365;
+                if (isLeapYear(y)) {
+                    total += 366;
+                } else {
+                    total += 365;
+                }
             }
             for (int m = 1; m < month; m++) {
                 total += daysInMonth(m, year);
@@ -68,15 +57,18 @@ public class Task11 {
         }
 
         String getDayOfWeek() {
-            return DAYS[(totalDays() - 1) % 7];
+            String[] week = {"Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"};
+            return week[(countDays() - 1) % 7];
         }
 
         int calculateDifference(Date otherDate) {
-            return Math.abs(totalDays() - otherDate.totalDays());
+            return Math.abs(countDays() - otherDate.countDays());
         }
 
         void printDate() {
-            System.out.println(MONTHS[month - 1] + " " + day + ", " + year);
+            String[] months = {"January", "February", "March", "April", "May", "June",
+                    "July", "August", "September", "October", "November", "December"};
+            System.out.println(months[month - 1] + " " + day + ", " + year);
         }
 
         public int compareTo(Date other) {
@@ -92,31 +84,26 @@ public class Task11 {
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        Date first;
-        Date second;
-        try {
-            first = new Date(sc.nextInt(), sc.nextInt(), sc.nextInt());
-            second = new Date(sc.nextInt(), sc.nextInt(), sc.nextInt());
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
+
+        System.out.println("Enter first date (day month year):");
+        Date first = new Date(sc.nextInt(), sc.nextInt(), sc.nextInt());
+
+        System.out.println("Enter second date (day month year):");
+        Date second = new Date(sc.nextInt(), sc.nextInt(), sc.nextInt());
+
+        if (!first.isValidDate() || !second.isValidDate()) {
+            System.out.println("Error: invalid date");
             return;
         }
+
         first.printDate();
         second.printDate();
+        System.out.println("Day of week: " + first.getDayOfWeek());
+        System.out.println("Difference in days: " + first.calculateDifference(second));
 
-        try {
-            new Date(29, 2, 2023);
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
-        }
-
-        Date third = new Date();
+        Date third = new Date(1, 1, 2000);
         third.updateDate(15, 8, 2021);
-        third.printDate();
         third.updateDate(31, 4, 2021);
-
-        System.out.println(first.getDayOfWeek());
-        System.out.println(first.calculateDifference(second));
 
         ArrayList<Date> list = new ArrayList<>();
         list.add(second);
@@ -125,8 +112,8 @@ public class Task11 {
         Collections.sort(list);
 
         System.out.println("Sorted dates:");
-        for (Date d : list) {
-            d.printDate();
+        for (Date date : list) {
+            date.printDate();
         }
     }
 }
