@@ -1,4 +1,6 @@
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Scanner;
 
 public class Task11 {
     static class Date implements Comparable<Date> {
@@ -91,8 +93,16 @@ public class Task11 {
     }
 
     public static void main(String[] args) {
-        Date first = new Date(1, 1, 2023);
-        Date second = new Date(29, 2, 2024);
+        Scanner sc = new Scanner(System.in);
+        Date first;
+        Date second;
+        try {
+            first = new Date(sc.nextInt(), sc.nextInt(), sc.nextInt());
+            second = new Date(sc.nextInt(), sc.nextInt(), sc.nextInt());
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+            return;
+        }
         first.printDate();
         second.printDate();
 

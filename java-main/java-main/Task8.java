@@ -1,4 +1,4 @@
-import java.util.*;
+import java.util.Scanner;
 
 public class Task8 {
     static class Fraction {

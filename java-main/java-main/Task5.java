@@ -1,4 +1,4 @@
-import java.util.*;
+import java.util.Scanner;
 
 public class Task5 {
     static class BankAccount {
