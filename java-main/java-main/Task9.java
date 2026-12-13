@@ -1,6 +1,4 @@
-import java.util.ArrayList;
-import java.util.Locale;
-import java.util.Scanner;
+import java.util.*;
 
 public class Task9 {
     static class Employee {
