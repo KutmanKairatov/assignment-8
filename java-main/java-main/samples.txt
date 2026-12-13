@@ -1,0 +1,107 @@
+Task1
+Input:
+3
+Alice Grace 80
+Bob Joe 70
+Charlie Johnson 90
+Output:
+Alice Grace 80
+Charlie Johnson 90
+
+Task2
+Input:
+1 2
+4 6
+Output:
+5.00
+
+Task3
+Input:
+2
+3 4
+5 6
+Output:
+12
+30
+
+Task4
+Input:
+5
+Paris 20
+London 18
+Berlin 25
+Rome 22
+Madrid 25
+Output:
+Berlin 25
+Madrid 25
+
+Task5
+Input:
+1000
+deposit 500
+withdraw 200
+deposit 300
+Output:
+1600
+
+Task6
+Input:
+2
+1
+3
+Output:
+3.14 6.28
+28.27 18.85
+
+Task7
+Input:
+3
+Alice 70 80 90
+Bob 40 60 55
+Charlie 50 50 50
+Output:
+Alice 80.0
+Charlie 50.0
+
+Task8
+Input:
+1 2
+3 4
+Output:
+5/4
+
+Task9
+Input:
+3
+Alice 1000
+Bob 1500
+Charlie 500
+Output:
+Bob
+
+Task10
+Input:
+3
+Java Programming John 1999
+Python Basics Mary 2005
+Algorithms Tom 2010
+Output:
+Python Basics Mary 2005
+Algorithms Tom 2010
+
+Task11
+Input:
+(no input)
+Output:
+January 1, 2023
+February 29, 2024
+Invalid date: 29.2.2023
+August 15, 2021
+Error: cannot update to 31.4.2021
+Sunday
+424
+Sorted dates:
+August 15, 2021
+January 1, 2023
+February 29, 2024
